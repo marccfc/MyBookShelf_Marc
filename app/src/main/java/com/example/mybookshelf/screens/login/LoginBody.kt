@@ -26,10 +26,10 @@ import androidx.compose.ui.unit.dp
 import com.example.mybookshelf.R
 
 @Composable
-fun UserName(userName: String, onNameChange: (String) -> Unit) {
+fun UserName(userName:String, updateUserName: (String) -> Unit) {
     TextField(
         value = userName,
-        onValueChange = { onNameChange(it) },
+        onValueChange = { updateUserName(it) },
         placeholder = {
             Text(
                 text = "Username",
@@ -44,12 +44,12 @@ fun UserName(userName: String, onNameChange: (String) -> Unit) {
 }
 
 @Composable
-fun Password() {
+fun Password(password: String, updatePassword: (String) -> Unit) {
     var password by rememberSaveable { mutableStateOf("") }
     var passVisibility by rememberSaveable { mutableStateOf(false) }
     TextField(
         value = password,
-        onValueChange = { password = it },
+        onValueChange = { updatePassword(it) },
         placeholder = {
             Text(
                 text = "Password",

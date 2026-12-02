@@ -13,10 +13,10 @@ import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -28,31 +28,21 @@ import com.example.mybookshelf.R
 import kotlin.system.exitProcess
 
 @Composable
-fun LoginScreen(goToLogin: (String) -> Unit) {
+fun LoginScreen(loginViewModel: LoginViewModel, doLogin: (String) -> Unit) {
     Column(modifier = Modifier.fillMaxSize()) {
-        Scaffold {innerPadding ->
-            Column(modifier = Modifier
-                .fillMaxSize()
-                .padding(innerPadding)
-            ) {
-                Box(modifier = Modifier
-                    .fillMaxWidth()
-                    .weight(1f),
-                    contentAlignment = Alignment.TopEnd
-                ) {
-                    Header()
-                    Logo(modifier = Modifier.align(Alignment.Center))
-                }
-
-                Box(modifier = Modifier
-                    .fillMaxWidth()
-                    .weight(1f),
-                    contentAlignment = Alignment.TopCenter
-                ) {
-                    Body(goToLogin)
-                    Footer(Modifier.align(Alignment.BottomCenter))
-                }
-            }
+        Box(modifier = Modifier
+            .fillMaxWidth()
+            .weight(1f),
+            contentAlignment = Alignment.TopEnd) {
+            Header()
+            Logo(Modifier.align(Alignment.Center))
+        }
+        Box(modifier = Modifier
+            .fillMaxWidth()
+            .weight(1f),
+            contentAlignment = Alignment.TopCenter) {
+            Body(doLogin, loginViewModel)
+            Footer(Modifier.align(Alignment.BottomCenter))
         }
     }
 }
@@ -79,14 +69,17 @@ fun Logo(modifier: Modifier) {
 }
 
 @Composable
-fun Body(goToLogin: (String) -> Unit) {
-    var userName by rememberSaveable { mutableStateOf("") }
+fun Body(goToLogin: (String) -> Unit, loginViewModel: LoginViewModel) {
+
+
+    val userName by loginViewModel.userName.observeAsState("")
+    val password by loginViewModel.password.observeAsState("")
     Column(modifier = Modifier
         .fillMaxWidth(),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        UserName(userName) { userName = it }
-        Password()
+        UserName(userName) { loginViewModel.onLoginChange(it, password) }
+        Password(password) { loginViewModel.onLoginChange(userName, it) }
         Row(horizontalArrangement = Arrangement.spacedBy(24.dp)) {
             RegisterButton()
             LoginButton(userName, goToLogin)
@@ -102,7 +95,7 @@ fun Body(goToLogin: (String) -> Unit) {
 @Composable
 fun Footer(modifier: Modifier) {
     Text(
-        text = "Created by Pol Fernández (v:1.0.0)",
+        text = "Created by Marc Gimenez (v:1.0.0)",
         modifier = modifier.padding(bottom = 16.dp)
     )
 }

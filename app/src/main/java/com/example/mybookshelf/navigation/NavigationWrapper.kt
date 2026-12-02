@@ -5,8 +5,9 @@ import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
 import com.example.mybookshelf.navigation.Routes.*
-import com.example.mybookshelf.screens.HomeScreen
+import com.example.mybookshelf.screens.home.HomeScreen
 import com.example.mybookshelf.screens.login.LoginScreen
+import com.example.mybookshelf.screens.login.LoginViewModel
 
 @Composable
 fun NavigationWrapper() {
@@ -16,7 +17,7 @@ fun NavigationWrapper() {
         onBack = { backStack.removeLastOrNull() },
         entryProvider = entryProvider {
             entry<Login> {
-                LoginScreen() {userName ->
+                LoginScreen(LoginViewModel()) { userName ->
                     backStack.add(Home(userName))
                 }
             }
