@@ -4,28 +4,42 @@ import androidx.compose.runtime.Composable
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
+import com.example.mybookshelf.data.repository.LocalBooksRepository
 import com.example.mybookshelf.navigation.Routes.*
+import com.example.mybookshelf.screens.addedit.AddEditScreen
 import com.example.mybookshelf.screens.home.HomeScreen
 import com.example.mybookshelf.screens.login.LoginScreen
 import com.example.mybookshelf.screens.login.LoginViewModel
 
 @Composable
 fun NavigationWrapper() {
-    val backStack = rememberNavBackStack(Login)
+    val backStack =  rememberNavBackStack(Login)
+
     NavDisplay(
         backStack = backStack,
         onBack = { backStack.removeLastOrNull() },
-        entryProvider = entryProvider {
-            entry<Login> {
-                LoginScreen(LoginViewModel()) { userName ->
-                    backStack.add(Home(userName))
+        entryProvider =
+            entryProvider {
+                entry<Login> {
+                    LoginScreen(
+                        loginViewModel = LoginViewModel(),
+                        goToHome = {
+                            backStack.add(Home(name = it))
+                        }
+                    )
+                }
+                entry<Home> { key ->
+                    HomeScreen(
+                        name = key.name,
+                        onBack = { backStack.removeAt(backStack.lastIndex) },
+                        goToAddScreen = { backStack.add(AddEdit) },
+                        goToEditScreen = { backStack.add(AddEdit) })
+                }
+                entry<AddEdit> {
+                    AddEditScreen()
                 }
             }
-            entry<Home> {key ->
-                HomeScreen(key.name) {
-                    backStack.removeLastOrNull() ?: Login
-                }
-            }
-        }
     )
 }
+
+
