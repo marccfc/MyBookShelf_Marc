@@ -13,12 +13,14 @@ import androidx.compose.material3.FabPosition
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.rememberTopAppBarState
+import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import com.example.mybookshelf.data.repository.LocalBooksRepository
+import kotlin.collections.listOf
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -26,12 +28,13 @@ fun HomeScreen(
     name: String,
     onBack: () -> NavKey,
     goToAddScreen: () -> Unit,
-    goToEditScreen: () -> Unit
+    goToEditScreen: () -> Unit,
+    homeViewModel: HomeViewModel
 ) {
     val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior(rememberTopAppBarState())
     val contentIndex = rememberSaveable { mutableStateOf(0) }
-    val bookList = remember { LocalBooksRepository().getAllBooks() }
-    val bookListFiltered = filterBookList(bookList, contentIndex.value)
+    val bookList = homeViewModel.bookList.observeAsState(listOf())
+    val bookListFiltered = filterBookList(bookList.value, contentIndex.value)
     Scaffold(
         modifier = Modifier
             .fillMaxSize()

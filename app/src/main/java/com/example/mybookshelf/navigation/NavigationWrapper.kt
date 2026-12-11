@@ -8,6 +8,7 @@ import com.example.mybookshelf.data.repository.LocalBooksRepository
 import com.example.mybookshelf.navigation.Routes.*
 import com.example.mybookshelf.screens.addedit.AddEditScreen
 import com.example.mybookshelf.screens.home.HomeScreen
+import com.example.mybookshelf.screens.home.HomeViewModel
 import com.example.mybookshelf.screens.login.LoginScreen
 import com.example.mybookshelf.screens.login.LoginViewModel
 
@@ -33,7 +34,10 @@ fun NavigationWrapper() {
                         name = key.name,
                         onBack = { backStack.removeAt(backStack.lastIndex) },
                         goToAddScreen = { backStack.add(AddEdit) },
-                        goToEditScreen = { backStack.add(AddEdit) })
+                        goToEditScreen = { backStack.add(AddEdit) } ,
+                        homeViewModel= HomeViewModel(repository = LocalBooksRepository())
+                    )
+
                 }
                 entry<AddEdit> {
                     AddEditScreen()

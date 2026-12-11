@@ -1,15 +1,12 @@
 package com.example.mybookshelf.screens.login
 
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -17,9 +14,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.livedata.observeAsState
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
@@ -70,6 +64,7 @@ fun Logo(modifier: Modifier) {
 fun Body(loginViewModel: LoginViewModel, doLogin: (String) -> Unit) {
     val userName by loginViewModel.userName.observeAsState("")
     val password by loginViewModel.password.observeAsState("")
+    val isLoginEnable by loginViewModel.isLoginEnable.observeAsState(false)
     Column(modifier = Modifier.fillMaxWidth(),
         horizontalAlignment = Alignment.CenterHorizontally) {
         UserName(userName) { loginViewModel.onLoginChange(userName = it, password = password) }
@@ -77,7 +72,7 @@ fun Body(loginViewModel: LoginViewModel, doLogin: (String) -> Unit) {
         Row() {
             RegisterButton()
             Spacer(modifier = Modifier.width(24.dp))
-            LoginButton(userName, doLogin)
+            LoginButton(userName, doLogin, isLoginEnable)
         }
         HorizontalDivider(modifier = Modifier.padding(18.dp),
             thickness = 1.dp)
